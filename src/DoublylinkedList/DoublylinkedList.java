@@ -27,6 +27,36 @@ public E getFirst(){
 public E getLast(){
         return trailer.getPrev().getData();
     }
+private E remove(Node<E> deletedNode){
+if (isEmpty())return null;
+E delete =deletedNode.getData();
+Node<E> p=deletedNode.getPrev();
+Node<E>n=deletedNode.getNext();
+p.setNext(n);
+n.setPrev(p);
+size--;
+return delete;
+}
+public E removeFirst(){
+    return remove(header.getNext());
+}
+public E removeLast(){
+        return remove(trailer.getPrev());
+    }
+public void display(){
+     if(!isEmpty()){
+       Node<E> temp=header.getNext();
+         System.out.print("null<--header<-->");
+
+         while (temp!=trailer){
+           System.out.print(temp.getData()+"<-->");
+           temp=temp.getNext();
+       }
+         System.out.println("trailer-->null");
+    }
+
+}
+
 
 
  public int size(){
